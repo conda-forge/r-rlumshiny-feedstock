@@ -3,7 +3,7 @@
 
 package:
   name: r-rlumshiny
-  version: {{ version|replace("-", "_") }}
+  version: '{{ version|replace("-", "_") }}'
 
 source:
   url:
@@ -12,7 +12,7 @@ source:
   sha256: 30bc86d560b62eab22be424407530ea37961a2e2899722182c228d86dabec940
 
 build:
-  number: 0
+  number: 1
   noarch: generic
   rpaths:
     - lib/R/lib/
