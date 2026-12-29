@@ -1,18 +1,18 @@
-{% set version = "0.2.7" %}
+{% set version = "0.2.8" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-rlumshiny
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/RLumShiny_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/RLumShiny/RLumShiny_{{ version }}.tar.gz
-  sha256: 30bc86d560b62eab22be424407530ea37961a2e2899722182c228d86dabec940
+  sha256: 0e0b24f0a46b6f55b4dfe57ec5393345c1cd32af2ef1c93e7c99be3f34a34adb
 
 build:
-  number: 1
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -27,32 +27,34 @@ requirements:
     - {{ posix }}zip               # [win]
     - cross-r-base {{ r_base }}    # [build_platform != target_platform]
   host:
-    - r-base
+    - r-base >=4.5
     - r-dt >=0.34
-    - r-luminescence >=1.1.2
-    - r-rcarb >=0.1.6
-    - r-data.table >=1.17.6
+    - r-luminescence >=1.3.0
+    - r-rcarb >=0.1.8
+    - r-data.table >=1.18.4
     - r-googlevis >=0.7.3
-    - r-knitr >=1.50
+    - r-knitr >=1.51
     - r-leaflet >=2.2.3
     - r-markdown >=2.0
-    - r-readxl >=1.4.5
+    - r-plotly >=4.12.1
+    - r-readxl >=1.5.0
     - r-rhandsontable >=0.3.8
-    - r-shiny >=1.11.1
+    - r-shiny >=1.14.0
     - r-shinydashboard >=0.7.3
   run:
-    - r-base
+    - r-base >=4.5
     - r-dt >=0.34
-    - r-luminescence >=1.1.2
-    - r-rcarb >=0.1.6
-    - r-data.table >=1.17.6
+    - r-luminescence >=1.3.0
+    - r-rcarb >=0.1.8
+    - r-data.table >=1.18.4
     - r-googlevis >=0.7.3
-    - r-knitr >=1.50
+    - r-knitr >=1.51
     - r-leaflet >=2.2.3
     - r-markdown >=2.0
-    - r-readxl >=1.4.5
+    - r-plotly >=4.12.1
+    - r-readxl >=1.5.0
     - r-rhandsontable >=0.3.8
-    - r-shiny >=1.11.1
+    - r-shiny >=1.14.0
     - r-shinydashboard >=0.7.3
 
 test:
@@ -63,8 +65,8 @@ test:
 about:
   home: https://tzerk.github.io/RLumShiny/
   license: GPL-3.0-only
-  summary: A collection of 'shiny' applications for the R package 'Luminescence'. These mainly, but not exclusively, include applications for plotting chronometric data from e.g. luminescence or radiocarbon dating. It further provides access to bootstraps tooltip and popover functionality and contains the 'jscolor.js' library
-    with a custom 'shiny' output binding.
+  summary: A collection of 'shiny' applications for the R package 'Luminescence'. These mainly, but not exclusively, include applications for plotting chronometric data from e.g. luminescence or radiocarbon dating. It further provides access to bootstraps tooltip and popover functionality and contains the 'jscolor.js' 
+    library with a custom 'shiny' output binding.
   license_family: GPL3
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/GPL-3
